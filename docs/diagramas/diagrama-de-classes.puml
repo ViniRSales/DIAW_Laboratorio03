@@ -1,0 +1,119 @@
+@startuml diagrama-de-classes
+skinparam classAttributeIconSize 0
+title Diagrama de Classes - Sistema de Matriculas
+
+enum TipoUsuario {
+  ALUNO
+  PROFESSOR
+  SECRETARIA
+}
+
+enum StatusDisciplina {
+  ABERTA
+  LOTADA
+  ATIVA
+  CANCELADA
+}
+
+enum TipoInscricao {
+  OBRIGATORIA
+  OPTATIVA
+}
+
+enum StatusCobranca {
+  PENDENTE
+  PAGA
+  CANCELADA
+}
+
+class Usuario {
+  - id : String
+  - nome : String
+  - username : String
+  - senha : String
+  - tipo : TipoUsuario
+  - matricula : String
+  - departamento : String
+}
+
+class Curso {
+  - id : String
+  - nome : String
+  - creditos : int
+  - disciplinaIds : List<String>
+}
+
+class Disciplina {
+  + MIN_INSCRITOS = 3
+  + MAX_INSCRITOS = 60
+  - id : String
+  - codigo : String
+  - nome : String
+  - creditos : int
+  - professorId : String
+  - cursoId : String
+  - inscritos : int
+  - status : StatusDisciplina
+  + podeInscrever() : boolean
+}
+
+class PeriodoMatricula {
+  - id : String
+  - semestre : String
+  - dataInicio : LocalDate
+  - dataFim : LocalDate
+  - aberto : boolean
+}
+
+class Matricula {
+  + MAX_OBRIGATORIAS = 4
+  + MAX_OPTATIVAS = 2
+  - id : String
+  - alunoId : String
+  - semestre : String
+  - itens : List<ItemMatricula>
+  - criadaEm : Instant
+  + contar(tipo) : long
+  + contemDisciplina(id) : boolean
+}
+
+class ItemMatricula {
+  - disciplinaId : String
+  - tipo : TipoInscricao
+}
+
+class Cobranca {
+  - id : String
+  - alunoId : String
+  - matriculaId : String
+  - semestre : String
+  - valor : double
+  - status : StatusCobranca
+  - geradaEm : Instant
+}
+
+Usuario "1" o-- "0..1" TipoUsuario
+Disciplina "1" o-- "1" StatusDisciplina
+ItemMatricula "1" o-- "1" TipoInscricao
+Cobranca "1" o-- "1" StatusCobranca
+
+Curso "1" --> "0..*" Disciplina : contem
+Disciplina "0..*" --> "1" Usuario : ministrada por (professor)
+Matricula "1" *-- "1..6" ItemMatricula : possui
+Matricula "0..*" --> "1" Usuario : pertence a (aluno)
+ItemMatricula "0..*" --> "1" Disciplina : refere-se a
+Matricula "0..*" --> "1" PeriodoMatricula : no semestre
+Cobranca "1" --> "1" Matricula : referente a
+Cobranca "0..*" --> "1" Usuario : cobrada do (aluno)
+
+note right of Matricula
+  Ate 4 disciplinas OBRIGATORIAS
+  e ate 2 OPTATIVAS por semestre.
+end note
+
+note bottom of Disciplina
+  Minimo de 3 inscritos para ficar ATIVA;
+  maximo de 60 (fica LOTADA ao atingir).
+end note
+
+@enduml

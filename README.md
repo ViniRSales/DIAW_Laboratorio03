@@ -119,6 +119,22 @@ As classes, atributos e assinaturas de métodos modelados no diagrama estão imp
 
 ---
 
+## 🎥 Demonstração
+
+Telas do protótipo em execução, com dados reais persistidos no **MongoDB Atlas**.
+
+| Tela de Login | Painel da Secretaria |
+| :---: | :---: |
+| <img src="docs/telas/01-login.png" alt="Tela de login" width="420px"> | <img src="docs/telas/02-secretaria.png" alt="Painel da secretaria" width="420px"> |
+| **Painel do Aluno** | **Painel do Professor** |
+| <img src="docs/telas/03-aluno.png" alt="Painel do aluno" width="420px"> | <img src="docs/telas/04-professor.png" alt="Painel do professor" width="420px"> |
+
+- **Secretaria:** cadastro de usuários, cursos, disciplinas e abertura/fechamento de períodos.
+- **Aluno:** matrícula e cancelamento (limites 4 obrigatórias / 2 optativas), grade e cobrança gerada automaticamente.
+- **Professor:** consulta dos alunos matriculados em cada disciplina.
+
+---
+
 ## ✨ Funcionalidades Principais
 
 - 🔐 **Autenticação por sessão** com usuário e senha (senha persistida em BCrypt) para alunos, professores e secretaria.

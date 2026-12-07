@@ -3,10 +3,9 @@ spring:
     name: sistema-matriculas
   data:
     mongodb:
-      # URI de conexao com o MongoDB Atlas.
-      # Defina a variavel de ambiente MONGODB_URI (nunca versione a URI real).
-      # Exemplo: mongodb+srv://usuario:senha@cluster0.xxxx.mongodb.net/matriculas
-      uri: ${MONGODB_URI:mongodb://localhost:27017/matriculas}
+      # Nome do banco. A URI de conexao e lida da variavel de ambiente
+      # MONGODB_URI pelo bean MongoConfig (nunca versione a URI real).
+      database: ${MONGODB_DATABASE:matriculas}
       auto-index-creation: true
 
 server:

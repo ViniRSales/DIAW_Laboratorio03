@@ -22,6 +22,10 @@ backend/.env
 frontend/.env
 frontend/.env.local
 
+# Config local do Spring com segredos (NUNCA versionar)
+backend/config/
+backend/secret.properties
+
 # ===== IDE / SO =====
 .idea/
 *.iml

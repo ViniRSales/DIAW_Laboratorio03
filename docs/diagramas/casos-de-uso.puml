@@ -1,0 +1,51 @@
+@startuml casos-de-uso
+left to right direction
+skinparam actorStyle awesome
+title Diagrama de Casos de Uso - Sistema de Matriculas
+
+actor Aluno as aluno
+actor Professor as prof
+actor Secretaria as sec
+actor "Sistema de Cobrancas" as cobranca
+
+rectangle "Sistema de Matriculas" {
+  usecase "Efetuar login" as UC_login
+  usecase "Matricular em disciplina" as UC_matricular
+  usecase "Cancelar matricula" as UC_cancelar
+  usecase "Consultar minha matricula" as UC_consultar
+  usecase "Consultar cobrancas" as UC_cobranca_aluno
+  usecase "Consultar alunos da disciplina" as UC_alunos_disc
+  usecase "Gerar curriculo do semestre" as UC_curriculo
+  usecase "Gerenciar cursos" as UC_cursos
+  usecase "Gerenciar disciplinas" as UC_disciplinas
+  usecase "Gerenciar usuarios" as UC_usuarios
+  usecase "Abrir periodo de matriculas" as UC_abrir
+  usecase "Fechar periodo e apurar disciplinas" as UC_fechar
+  usecase "Notificar cobranca" as UC_notificar
+}
+
+aluno --> UC_login
+prof --> UC_login
+sec --> UC_login
+
+aluno --> UC_matricular
+aluno --> UC_cancelar
+aluno --> UC_consultar
+aluno --> UC_cobranca_aluno
+
+prof --> UC_alunos_disc
+
+sec --> UC_curriculo
+sec --> UC_cursos
+sec --> UC_disciplinas
+sec --> UC_usuarios
+sec --> UC_abrir
+sec --> UC_fechar
+
+UC_matricular ..> UC_login : <<include>>
+UC_cancelar ..> UC_login : <<include>>
+UC_matricular ..> UC_notificar : <<include>>
+UC_cancelar ..> UC_notificar : <<include>>
+UC_notificar --> cobranca
+
+@enduml

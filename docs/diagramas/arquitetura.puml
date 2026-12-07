@@ -1,0 +1,29 @@
+@startuml arquitetura
+title Arquitetura do Sistema de Matriculas
+
+skinparam componentStyle rectangle
+
+actor Usuario
+
+node "Navegador" {
+  [Front-end\nReact + Vite] as FE
+}
+
+node "Servidor de Aplicacao" {
+  [Controllers\n(REST + Spring Security)] as CTRL
+  [Services\n(regras de negocio)] as SVC
+  [Repositories\n(Spring Data MongoDB)] as REPO
+}
+
+database "MongoDB Atlas" as DB
+
+cloud "Sistema de Cobrancas" as COB
+
+Usuario --> FE
+FE --> CTRL : HTTP/JSON\n(cookie de sessao)
+CTRL --> SVC
+SVC --> REPO
+REPO --> DB
+SVC --> COB : notifica apos matricula
+
+@enduml
